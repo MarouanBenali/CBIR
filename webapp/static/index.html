@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBIR Formes — Recherche d'images par la forme</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">CBIR</span>
+      <div>
+        <h1>Recherche d'images par descripteurs de forme</h1>
+        <p class="subtitle">
+          Forme / Contour (47D) · Squelette (36D) · Concaténation (83D) —
+          <span id="db-info">chargement…</span>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Colonne gauche : requête + galerie -->
+    <aside class="panel side">
+      <section class="block">
+        <h2>Image requête</h2>
+        <div class="query-preview" id="query-preview">
+          <span class="placeholder">Aucune image sélectionnée.<br />Cliquez une image ci-dessous ou téléversez-en une.</span>
+        </div>
+        <p class="query-meta" id="query-meta"></p>
+        <label class="upload-btn">
+          <input type="file" id="file-input" accept="image/*" hidden />
+          Téléverser une image
+        </label>
+      </section>
+
+      <section class="block">
+        <h2>Base d'images <span class="count" id="gallery-count"></span></h2>
+        <div class="filters">
+          <select id="class-filter"><option value="">Toutes les classes</option></select>
+          <input type="search" id="gallery-search" placeholder="Filtrer par nom…" />
+        </div>
+        <div class="gallery" id="gallery"></div>
+      </section>
+    </aside>
+
+    <!-- Colonne droite : contrôles + résultats + métriques -->
+    <section class="panel main">
+      <section class="block controls-block">
+        <div class="controls">
+          <label>
+            <span>Vecteur de descripteurs</span>
+            <select id="feature-select">
+              <option value="concat">Concaténation (83 dim.)</option>
+              <option value="contour">Forme / Contour (47 dim.)</option>
+              <option value="skeleton">Squelette (36 dim.)</option>
+              <option value="compare">Comparer les trois</option>
+            </select>
+          </label>
+          <label>
+            <span>Distance</span>
+            <select id="metric-select">
+              <option value="cosine">Cosinus</option>
+              <option value="manhattan">Manhattan (L1)</option>
+              <option value="euclidean">Euclidienne (L2)</option>
+              <option value="canberra">Canberra</option>
+            </select>
+          </label>
+          <label>
+            <span>Top-K</span>
+            <input type="number" id="topk-input" min="1" max="50" value="12" />
+          </label>
+          <button id="search-btn" class="primary">Rechercher</button>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2 id="results-title">Résultats</h2>
+        <p class="results-summary" id="results-summary"></p>
+        <div id="results"></div>
+      </section>
+
+      <section class="block">
+        <h2>Performances du système <span class="count">Leave-One-Out strict</span></h2>
+        <p class="hint">
+          mAP = Mean Average Precision · P@K = Précision au rang K · R-Prec = R-Precision ·
+          Bull's Eye = Bull's Eye Percentage (MPEG-7) = pertinents dans les 2N premiers / min(2N, |galerie|) ·
+          Recall@2N = pertinents dans les 2N premiers / (N − 1).
+        </p>
+        <div id="metrics-loading" class="loading">Calcul des performances…</div>
+        <div id="metrics"></div>
+      </section>
+
+      <section class="block">
+        <h2>Analyse graphique <span class="count">figures analytiques</span></h2>
+        <p class="hint">
+          Figures générées par Matplotlib à partir des résultats Leave-One-Out :
+          prétraitement, comparaisons mAP / Bull's Eye, courbes Précision-Rappel,
+          mAP par classe, exemples Top-5 et distribution de la base.
+        </p>
+        <div id="figures" class="figures-grid"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
